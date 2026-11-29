@@ -1,0 +1,7 @@
+HashPlus/config/config.local.php
+HashPlus/database/*.sqlite
+HashPlus/assets/images/products/upload-*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,24 +1,11 @@
 <?php
-session_start();
+require __DIR__ . '/includes/bootstrap.php';
 
-$_SESSION = [];
-
-if (ini_get("session.use_cookies")) {
-    $params = session_get_cookie_params();
-    setcookie(
-        session_name(),
-        '',
-        time() - 42000,
-        $params["path"],
-        $params["domain"],
-        $params["secure"],
-        $params["httponly"]
-    );
+// Logout must be a POST with a valid token, so other sites can't log users out with a link/image.
+if (is_post() && csrf_valid()) {
+    logout_user();
+    session_start();
+    flash('success', 'You have been signed out.');
 }
 
-
-session_destroy();
-
-header('Location: login.php');
-exit;
-?>
+redirect('index.php');
